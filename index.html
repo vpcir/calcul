@@ -7,100 +7,50 @@
   <title>Calcul Dérogation Sous-Profondeur</title>
   <style>
     :root {
-      --bg: #0f172a;          /* slate-900 */
-      --panel: #111827;       /* gray-900 */
-      --text: #e5e7eb;        /* gray-200 */
-      --muted: #9ca3af;       /* gray-400 */
-      --accent: #6366f1;      /* indigo-500 */
-      --accent-2: #22d3ee;    /* cyan-400 */
-      --error: #f87171;       /* red-400 */
-      --ok: #34d399;          /* emerald-400 */
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --error: #f87171;
+      --ok: #34d399;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
       background: radial-gradient(1200px 600px at 20% 0%, rgba(34,211,238,0.12), transparent),
                   radial-gradient(900px 500px at 100% 0%, rgba(99,102,241,0.12), transparent),
                   var(--bg);
       color: var(--text);
       line-height: 1.45;
     }
-    .card {
-      width: 100%;
-      height: 100vh; /* occupe toute la page */
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 0; /* plein écran */
-      box-shadow: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
-    .header {
-      padding: 20px 24px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(90deg, rgba(99,102,241,0.15), rgba(34,211,238,0.10));
-    }
-    .logo {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; color: white; font-weight: 700;
-    }
+    .card { width: 100%; height: 100vh; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.08); border-radius: 0; box-shadow: none; backdrop-filter: blur(8px); display: grid; grid-template-rows: auto 1fr auto; }
+    .header { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; background: linear-gradient(90deg, rgba(99,102,241,0.15), rgba(34,211,238,0.10)); }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: white; font-weight: 700; }
     h1 { font-size: 1.25rem; margin: 0; }
-
     .content { padding: 24px; display: grid; gap: 18px; max-width: 960px; width: 100%; margin: 0 auto; }
-
     .row { display: grid; gap: 8px; }
     label { font-weight: 600; }
     .hint { color: var(--muted); font-size: 0.9rem; }
-
-    input[type="text"], input[type="number"], select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(17,24,39,0.7);
-      color: var(--text);
-      outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(17,24,39,0.7); color: var(--text); outline: none; transition: border-color .2s, box-shadow .2s; }
     input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-
-    button {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: white; font-weight: 700; cursor: pointer; transition: transform .06s ease-in-out, filter .2s;
-    }
+    button { padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; font-weight: 700; cursor: pointer; }
     button.secondary { background: transparent; color: var(--text); border-color: rgba(255,255,255,0.18); }
-    button:active { transform: translateY(1px); }
-
-    .result {
-      margin-top: 8px; padding: 14px;
-      border-radius: 10px; border: 1px dashed rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.03);
-    }
+    .result { margin-top: 8px; padding: 14px; border-radius: 10px; border: 1px dashed rgba(255,255,255,0.18); background: rgba(255,255,255,0.03); }
     .ok { color: var(--ok); }
     .err { color: var(--error); }
-
-    .footer { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <main class="card" role="main">
     <header class="header">
       <div class="logo" aria-hidden="true">ƒ</div>
-      <div>
-        <h1>Calcul Dérogation Sous-Profondeur</h1>
-      </div>
+      <div><h1>Calcul Dérogation Sous-Profondeur</h1></div>
     </header>
-
     <section class="content">
       <div class="row">
         <label for="c2">Taille du poteau</label>
@@ -112,56 +62,37 @@
           <option value="12">12</option>
         </select>
       </div>
-
       <div class="row">
         <label for="c4">Profondeur terre</label>
-        <input id="c4" name="c4" inputmode="decimal" autocomplete="off" placeholder="ex. 1,2" aria-describedby="c4-hint" />
+        <input id="c4" name="c4" inputmode="decimal" autocomplete="off" placeholder="ex. 0,4" aria-describedby="c4-hint" />
         <div id="c4-hint" class="hint">En mètres</div>
       </div>
-
       <div class="actions">
         <button id="btn-calc">Calculer</button>
         <button class="secondary" id="btn-reset" type="button">Réinitialiser</button>
       </div>
-
-      <!-- NEW: libellé au-dessus du résultat -->
-      <div class="hint" aria-hidden="false" style="font-weight:600;">Profondeur intégrant la sous-implantation</div>
-
-      <div id="out" class="result" role="status" aria-live="polite">
-        Sélectionnez la <em>taille du poteau</em> et saisissez la <em>profondeur terre</em>, puis cliquez sur <em>Calculer</em>.
-      </div>
-
-      <!-- NEW: indication en dessous du résultat -->
-      <div id="out-hint" class="hint">en mètres</div>
+      <!-- Ajout du libellé au-dessus du résultat -->
+      <div class="hint" style="font-weight:600;">Profondeur intégrant la sous-implantation</div>
+      <div id="out" class="result" role="status" aria-live="polite">Sélectionnez la <em>taille du poteau</em> et saisissez la <em>profondeur terre</em>, puis cliquez sur <em>Calculer</em>.</div>
+      <!-- Ajout du texte en dessous du résultat -->
+      <div class="hint">en mètres</div>
     </section>
-
-    <footer class="footer" aria-hidden="true"></footer>
   </main>
-
   <script>
     function parseLocaleNumber(value) {
       if (typeof value !== 'string') return NaN;
       const normalized = value.trim().replace(/\s/g, '').replace(',', '.');
       return Number(normalized);
     }
-
     function compute(c2, c4) {
-      // Formule: (((((C2/10)+0.7)-C4)*2)/3)+C4
       return (((((c2/10) + 0.7) - c4) * 2) / 3) + c4;
     }
-
-    // NEW: formatteur 2 décimales
     function fmt2(n) {
-      return new Intl.NumberFormat('fr-FR', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      }).format(n);
+      return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
     }
-
     const elC2 = document.getElementById('c2');
     const elC4 = document.getElementById('c4');
     const out = document.getElementById('out');
-
     function calcAndShow() {
       const c2 = Number(elC2.value);
       const c4 = parseLocaleNumber(elC4.value);
@@ -170,24 +101,11 @@
         return;
       }
       const res = compute(c2, c4);
-      // NEW: affichage avec arrondi à deux décimales
       out.innerHTML = 'Résultat : <span class="ok">' + fmt2(res) + '</span>';
     }
-
-    document.getElementById('btn-calc').addEventListener('click', function(e){
-      e.preventDefault();
-      calcAndShow();
-    });
-
-    document.getElementById('btn-reset').addEventListener('click', function(){
-      elC2.value=''; elC4.value='';
-      out.textContent = 'Sélectionnez la taille du poteau et saisissez la profondeur terre, puis cliquez sur Calculer.';
-      elC2.focus();
-    });
-
-    [elC2, elC4].forEach(inp => inp.addEventListener('keydown', (e)=>{
-      if (e.key === 'Enter') { calcAndShow(); }
-    }));
+    document.getElementById('btn-calc').addEventListener('click', function(e){ e.preventDefault(); calcAndShow(); });
+    document.getElementById('btn-reset').addEventListener('click', function(){ elC2.value=''; elC4.value=''; out.textContent = 'Sélectionnez la taille du poteau et saisissez la profondeur terre, puis cliquez sur Calculer.'; elC2.focus(); });
+    [elC2, elC4].forEach(inp => inp.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { calcAndShow(); } }));
   </script>
 </body>
 </html>
