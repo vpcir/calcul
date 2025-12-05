@@ -124,7 +124,15 @@
         <button class="secondary" id="btn-reset" type="button">Réinitialiser</button>
       </div>
 
-      <div id="out" class="result" role="status" aria-live="polite">Sélectionnez la <em>taille du poteau</em> et saisissez la <em>profondeur terre</em>, puis cliquez sur <em>Calculer</em>.</div>
+      <!-- NEW: libellé au-dessus du résultat -->
+      <div class="hint" aria-hidden="false" style="font-weight:600;">Profondeur intégrant la sous-implantation</div>
+
+      <div id="out" class="result" role="status" aria-live="polite">
+        Sélectionnez la <em>taille du poteau</em> et saisissez la <em>profondeur terre</em>, puis cliquez sur <em>Calculer</em>.
+      </div>
+
+      <!-- NEW: indication en dessous du résultat -->
+      <div id="out-hint" class="hint">en mètres</div>
     </section>
 
     <footer class="footer" aria-hidden="true"></footer>
@@ -142,8 +150,12 @@
       return (((((c2/10) + 0.7) - c4) * 2) / 3) + c4;
     }
 
-    function fmt(n) {
-      return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 4 }).format(n);
+    // NEW: formatteur 2 décimales
+    function fmt2(n) {
+      return new Intl.NumberFormat('fr-FR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(n);
     }
 
     const elC2 = document.getElementById('c2');
@@ -158,7 +170,8 @@
         return;
       }
       const res = compute(c2, c4);
-      out.innerHTML = 'Résultat : <span class="ok">' + fmt(res) + '</span>';
+      // NEW: affichage avec arrondi à deux décimales
+      out.innerHTML = 'Résultat : <span class="ok">' + fmt2(res) + '</span>';
     }
 
     document.getElementById('btn-calc').addEventListener('click', function(e){
@@ -167,7 +180,8 @@
     });
 
     document.getElementById('btn-reset').addEventListener('click', function(){
-      elC2.value=''; elC4.value=''; out.textContent = 'Sélectionnez la taille du poteau et saisissez la profondeur terre, puis cliquez sur Calculer.';
+      elC2.value=''; elC4.value='';
+      out.textContent = 'Sélectionnez la taille du poteau et saisissez la profondeur terre, puis cliquez sur Calculer.';
       elC2.focus();
     });
 
